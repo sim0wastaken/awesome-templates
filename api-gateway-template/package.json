@@ -4,13 +4,13 @@
   "description": "Production-ready API Gateway template with TypeScript, Express.js, and microservices best practices",
   "main": "dist/index.js",
   "scripts": {
-    "dev": "ts-node-dev --respawn --transpile-only src/index.ts",
+    "dev": "tsx watch src/index.ts",
     "build": "tsc",
     "start": "node dist/index.js",
     "test": "jest",
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage",
-    "test:integration": "jest --testPathPattern=integration",
+    "test:integration": "jest --testPathPatterns=integration",
     "lint": "eslint src/**/*.ts",
     "lint:fix": "eslint src/**/*.ts --fix",
     "format": "prettier --write src/**/*.ts",
@@ -38,8 +38,8 @@
     "express": "^5.1.0",
     "express-rate-limit": "^7.1.5",
     "helmet": "^8.1.0",
-    "http-proxy-middleware": "^2.0.6",
-    "joi": "^17.13.3",
+    "http-proxy-middleware": "^2.0.12",
+    "joi": "^17.13.9",
     "morgan": "^1.10.0",
     "socket.io-client": "^4.7.4",
     "swagger-jsdoc": "^6.2.8",
@@ -49,7 +49,7 @@
     "@types/compression": "^1.7.5",
     "@types/cors": "^2.8.17",
     "@types/express": "^4.17.21",
-    "@types/jest": "^29.5.11",
+    "@types/jest": "^30.0.0",
     "@types/morgan": "^1.9.9",
     "@types/node": "^20.10.5",
     "@types/supertest": "^2.0.16",
@@ -59,17 +59,17 @@
     "@typescript-eslint/parser": "^6.15.0",
     "eslint": "^8.56.0",
     "http-server": "^14.1.1",
-    "jest": "^29.7.0",
+    "jest": "^30.2.0",
     "lint-staged": "^15.2.0",
     "prettier": "^3.6.2",
     "supertest": "^7.0.0",
     "ts-jest": "^29.2.5",
-    "ts-node-dev": "^2.0.0",
     "typedoc": "^0.25.4",
-    "typescript": "^5.3.3"
+    "typescript": "^5.3.3",
+    "tsx": "^4.20.6"
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": "^20.19.0 || >=22"
   },
   "lint-staged": {
     "*.{ts,js}": [
@@ -78,8 +78,9 @@
     ]
   },
   "overrides": {
-    "@typescript-eslint/typescript-estree": {
-      "minimatch": "^9.0.9"
-    }
+    "glob@>=9 <15": "^14.0.6",
+    "minimatch@>=7 <11": "^11.0.18",
+    "ws@8": "^8.23.3",
+    "flat-cache@3": "^4.0.1"
   }
 }

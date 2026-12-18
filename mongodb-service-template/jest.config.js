@@ -5,7 +5,7 @@ module.exports = {
   testMatch: ["**/__tests__/**/*.test.ts", "**/*.test.ts"],
   moduleFileExtensions: ["ts", "js", "json"],
   roots: ["<rootDir>/src", "<rootDir>/__tests__"],
-  setupFiles: ["<rootDir>/__tests__/setup.ts"],
+  setupFilesAfterEnv: ["<rootDir>/__tests__/setup.ts"],
   collectCoverageFrom: [
     "src/**/*.ts",
     "!src/**/*.d.ts",
